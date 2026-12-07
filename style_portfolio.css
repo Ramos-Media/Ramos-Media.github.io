@@ -267,6 +267,10 @@ body {
     min-height: clamp(390px, 46vw, 560px);
   }
 
+  .category-card-wide {
+    grid-column: 1 / -1;
+  }
+
   .map-feature {
     grid-template-columns: minmax(300px, 0.95fr) minmax(340px, 1.05fr);
   }
