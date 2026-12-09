@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style_home.css?v=3">
+    <link rel="stylesheet" href="/style_home.css?v=5">
     <link rel="stylesheet" href="/style_portfolio_videos.css?v=3">
   </head>
 
@@ -21,25 +21,68 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Ramos Media home">
-        <img src="/assets/logo2.png" alt="Ramos Media" id="logo">
-      </a>
+      <a class="brand" href="/" aria-label="Ramos Media home"><img src="/assets/logo2.png" alt="Ramos Media" id="logo"></a>
       <details class="mobile-menu">
-        <summary aria-label="Open navigation menu">
-          <img src="/assets/menu.png" alt="">
-          <span>Menu</span>
-        </summary>
+        <summary aria-label="Navigation menu"><img src="/assets/menu.png" alt=""><span>Menu</span></summary>
         <nav aria-label="Mobile navigation">
           <a href="/">Home</a>
-          <a href="/portfolio/" aria-current="page">Portfolio</a>
-          <a href="/services/">Services</a>
+        <details class="nav-dropdown is-current">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Portfolio overview</a>
+            <a href="/portfolio/action-adventure/">Action and Adventure</a>
+            <a href="/portfolio/landscapes-travel/">Landscapes and Travel</a>
+            <a href="/portfolio/night-astrophotography/">Night and Astrophotography</a>
+            <a href="/portfolio/portraits-lifestyle/">Portraits and Lifestyle</a>
+            <a href="/portfolio/automotive/">Automotive</a>
+            <a href="/portfolio/wildlife-black-white/">Wildlife and Black &amp; White</a>
+            <a href="/portfolio/details-creative-work/">Details and Creative Work</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/" aria-current="page">Video portfolio</a>
+          </div>
+        </details>
+        <details class="nav-dropdown">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/">Services overview</a>
+            <a href="/services/photography/">Photography</a>
+            <a href="/services/video/">Video services overview</a>
+            <a href="/services/video/#editing-title">Video editing</a>
+            <a href="/services/video/#production-title">Videography and production</a>
+          </div>
+        </details>
           <a href="/services/#quote">Contact</a>
         </nav>
       </details>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/">Home</a>
-        <a href="/portfolio/" aria-current="page">Portfolio</a>
-        <a href="/services/">Services</a>
+        <details class="nav-dropdown is-current">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Portfolio overview</a>
+            <a href="/portfolio/action-adventure/">Action and Adventure</a>
+            <a href="/portfolio/landscapes-travel/">Landscapes and Travel</a>
+            <a href="/portfolio/night-astrophotography/">Night and Astrophotography</a>
+            <a href="/portfolio/portraits-lifestyle/">Portraits and Lifestyle</a>
+            <a href="/portfolio/automotive/">Automotive</a>
+            <a href="/portfolio/wildlife-black-white/">Wildlife and Black &amp; White</a>
+            <a href="/portfolio/details-creative-work/">Details and Creative Work</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/" aria-current="page">Video portfolio</a>
+          </div>
+        </details>
+        <details class="nav-dropdown">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/">Services overview</a>
+            <a href="/services/photography/">Photography</a>
+            <a href="/services/video/">Video services overview</a>
+            <a href="/services/video/#editing-title">Video editing</a>
+            <a href="/services/video/#production-title">Videography and production</a>
+          </div>
+        </details>
         <a href="/services/#quote">Contact</a>
       </nav>
     </header>
@@ -47,13 +90,10 @@
     <main id="main-content">
       <section class="video-hero" aria-labelledby="page-title">
         <div class="video-hero-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/portfolio/">Portfolio</a><span aria-hidden="true">/</span><span aria-current="page">Video Portfolio</span></nav>
           <p class="eyebrow">Ramos Media Portfolio</p>
           <h1 id="page-title">Stories built through motion.</h1>
           <p>Adventure films, mountain biking, travel, drone footage, action-camera perspectives, and editing projects created for digital platforms.</p>
-          <div class="button-group">
-            <a class="button button-primary" href="#films">Watch the Films</a>
-            <a class="button button-secondary" href="/portfolio/">All Portfolio Work</a>
-          </div>
         </div>
       </section>
 
