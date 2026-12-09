@@ -14,6 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style_home.css?v=5">
+    <script src="/navigation.js?v=1" defer></script>
   </head>
 
   <body>
@@ -25,7 +26,7 @@
         <summary aria-label="Navigation menu"><img src="/assets/menu.png" alt=""><span>Menu</span></summary>
         <nav aria-label="Mobile navigation">
           <a href="/" aria-current="page">Home</a>
-        <details class="nav-dropdown">
+        <details name="mobile-navigation" class="nav-dropdown">
           <summary>Portfolio <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/portfolio/">Portfolio overview</a>
@@ -41,7 +42,7 @@
             <a href="/portfolio/video/">Video portfolio</a>
           </div>
         </details>
-        <details class="nav-dropdown">
+        <details name="mobile-navigation" class="nav-dropdown">
           <summary>Services <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/services/">Services overview</a>
@@ -56,7 +57,7 @@
       </details>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/" aria-current="page">Home</a>
-        <details class="nav-dropdown">
+        <details name="desktop-navigation" class="nav-dropdown">
           <summary>Portfolio <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/portfolio/">Portfolio overview</a>
@@ -72,7 +73,7 @@
             <a href="/portfolio/video/">Video portfolio</a>
           </div>
         </details>
-        <details class="nav-dropdown">
+        <details name="desktop-navigation" class="nav-dropdown">
           <summary>Services <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/services/">Services overview</a>

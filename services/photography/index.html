@@ -20,6 +20,7 @@
       self.ModelViewerElement.meshoptDecoderLocation = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js";
     </script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js" onerror="window.gearViewerFailed = true; window.dispatchEvent(new Event('gear-viewer-error'))"></script>
+    <script src="/navigation.js?v=1" defer></script>
   </head>
 
   <body>
@@ -31,7 +32,7 @@
         <summary aria-label="Navigation menu"><img src="/assets/menu.png" alt=""><span>Menu</span></summary>
         <nav aria-label="Mobile navigation">
           <a href="/">Home</a>
-        <details class="nav-dropdown">
+        <details name="mobile-navigation" class="nav-dropdown">
           <summary>Portfolio <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/portfolio/">Portfolio overview</a>
@@ -47,7 +48,7 @@
             <a href="/portfolio/video/">Video portfolio</a>
           </div>
         </details>
-        <details class="nav-dropdown is-current">
+        <details name="mobile-navigation" class="nav-dropdown is-current">
           <summary>Services <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/services/">Services overview</a>
@@ -62,7 +63,7 @@
       </details>
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/">Home</a>
-        <details class="nav-dropdown">
+        <details name="desktop-navigation" class="nav-dropdown">
           <summary>Portfolio <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/portfolio/">Portfolio overview</a>
@@ -78,7 +79,7 @@
             <a href="/portfolio/video/">Video portfolio</a>
           </div>
         </details>
-        <details class="nav-dropdown is-current">
+        <details name="desktop-navigation" class="nav-dropdown is-current">
           <summary>Services <span aria-hidden="true">▾</span></summary>
           <div class="nav-dropdown-panel">
             <a href="/services/">Services overview</a>
