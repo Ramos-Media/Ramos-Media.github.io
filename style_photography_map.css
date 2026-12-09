@@ -314,7 +314,10 @@ body.map-dialog-open {
   overflow: hidden;
 }
 
-.location-drawer::backdrop,
+.location-drawer::backdrop {
+  background: rgba(0, 0, 0, 0.25);
+}
+
 .map-lightbox::backdrop {
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(4px);
