@@ -561,3 +561,20 @@ body {
   }
 }
 
+
+.gear-motion {
+  margin-top: 18px;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid #a4dceb;
+  border-radius: 6px;
+  background: #17313c;
+  color: #fff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gear-motion:hover { background: #285366; }
+.gear-motion:focus-visible { outline: 3px solid #a4dceb; outline-offset: 3px; }
+.gear-motion[hidden] { display: none; }

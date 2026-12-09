@@ -374,3 +374,27 @@ body {
   }
 }
 
+
+/* Form errors are described in text as well as visually. */
+.form-error-summary {
+  margin: 0 0 28px;
+  padding: 16px 20px;
+  color: #fff;
+  background: #54252a;
+  border: 2px solid #ffb5ad;
+  border-radius: 6px;
+}
+.form-error-summary[hidden], .form-error[hidden] { display: none; }
+.form-error-summary p { margin: 0 0 8px; font-weight: 700; }
+.form-error-summary ul { margin: 0; padding-left: 24px; }
+.form-error-summary a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.form-error-summary:focus { outline: 3px solid var(--blue-light); outline-offset: 3px; }
+.estimate-form [aria-invalid="true"] { border-color: #b21824 !important; }
+.form-error { margin: 6px 0 0; color: #ffd0ca; font-size: 0.88rem; font-weight: 600; }
+
+.form-response { margin: 0 0 28px; padding: 16px 20px; color: #fff; background: #173f35; border: 2px solid #9cdec3; border-radius: 6px; }
+.form-response[hidden] { display: none; }
+.form-response:focus { outline: 3px solid var(--blue-light); outline-offset: 3px; }
+.submit-button:disabled { opacity: 0.75; cursor: wait; }
+
+.form-response[data-error="true"] { background: #54252a; border-color: #ffb5ad; }

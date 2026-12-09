@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style_home.css?v=5">
-    <link rel="stylesheet" href="/style_services.css?v=3">
+    <link rel="stylesheet" href="/style_services.css?v=7">
     <script src="/navigation.js?v=1" defer></script>
   </head>
 
@@ -174,6 +174,9 @@
         </div>
 
         <form class="estimate-form" method="post" action="https://formspree.io/f/xgeqbpyp">
+          <p class="required-note">Fields marked * are required.</p>
+          <div class="form-error-summary" id="form-errors" tabindex="-1" hidden></div>
+          <div class="form-response" id="form-response" role="status" tabindex="-1" hidden></div>
           <input type="hidden" name="Form subject" value="New Ramos Media estimate request">
 
           <fieldset>
@@ -181,11 +184,13 @@
             <div class="form-grid">
               <div class="form-field">
                 <label for="name">Name <span aria-hidden="true">*</span></label>
-                <input type="text" name="Name" id="name" autocomplete="name" required>
+                <input type="text" name="Name" id="name" autocomplete="name" required aria-describedby="name-error">
+                <p class="form-error" id="name-error" hidden></p>
               </div>
               <div class="form-field">
                 <label for="email">Email <span aria-hidden="true">*</span></label>
-                <input type="email" name="Email" id="email" autocomplete="email" required>
+                <input type="email" name="Email" id="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="form-error" id="email-error" hidden></p>
               </div>
               <div class="form-field">
                 <label for="phone">Phone <span class="optional">Optional</span></label>
@@ -213,7 +218,8 @@
 
             <div class="form-field form-field-full">
               <label for="request">Project description <span aria-hidden="true">*</span></label>
-              <textarea name="Project description" rows="7" id="request" placeholder="What are you planning, and what would you like me to create?" required></textarea>
+              <textarea name="Project description" rows="7" id="request" placeholder="What are you planning, and what would you like me to create?" required aria-describedby="request-error"></textarea>
+                <p class="form-error" id="request-error" hidden></p>
             </div>
 
             <div class="form-grid">
@@ -251,7 +257,6 @@
             </div>
           </fieldset>
 
-          <p class="required-note"><span aria-hidden="true">*</span> Required field</p>
           <button type="submit" class="button button-primary submit-button">Send Estimate Request</button>
         </form>
       </section>
@@ -266,6 +271,7 @@
       <p>&copy; 2026 Andrew Ramos | All assets provided by Andrew</p>
       <a class="back-to-top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
+    <script src="/estimate-validation.js?v=1" defer></script>
   </body>
 </html>
 
