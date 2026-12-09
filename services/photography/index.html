@@ -13,40 +13,64 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style_home.css?v=3">
-    <link rel="stylesheet" href="/style_photopage.css?v=15">
+    <link rel="stylesheet" href="/style_home.css?v=5">
+    <link rel="stylesheet" href="/style_photopage.css?v=16">
     <script>
       self.ModelViewerElement = self.ModelViewerElement || {};
       self.ModelViewerElement.meshoptDecoderLocation = "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_decoder.js";
     </script>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js" onerror="window.gearViewerFailed = true; window.dispatchEvent(new Event('gear-viewer-error'))"></script>
+    <script src="/navigation.js?v=1" defer></script>
   </head>
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Ramos Media home">
-        <img src="/assets/logo2.png" alt="Ramos Media" id="logo">
-      </a>
-
+      <a class="brand" href="/" aria-label="Ramos Media home"><img src="/assets/logo2.png" alt="Ramos Media" id="logo"></a>
       <details class="mobile-menu">
-        <summary aria-label="Open navigation menu">
-          <img src="/assets/menu.png" alt="">
-          <span>Menu</span>
-        </summary>
+        <summary aria-label="Navigation menu"><img src="/assets/menu.png" alt=""><span>Menu</span></summary>
         <nav aria-label="Mobile navigation">
           <a href="/">Home</a>
-          <a href="/portfolio/">Portfolio</a>
-          <a href="/services/" aria-current="page">Services</a>
+        <details name="mobile-navigation" class="nav-dropdown">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Photography portfolio</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/">Video portfolio</a>
+          </div>
+        </details>
+        <details name="mobile-navigation" class="nav-dropdown is-current">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/">Services overview</a>
+            <a href="/services/photography/" aria-current="page">Photography</a>
+            <a href="/services/video/">Video editing and videography</a>
+          </div>
+        </details>
           <a href="/services/#quote">Contact</a>
         </nav>
       </details>
-
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/">Home</a>
-        <a href="/portfolio/">Portfolio</a>
-        <a href="/services/" aria-current="page">Services</a>
+        <details name="desktop-navigation" class="nav-dropdown">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Photography portfolio</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/">Video portfolio</a>
+          </div>
+        </details>
+        <details name="desktop-navigation" class="nav-dropdown is-current">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/">Services overview</a>
+            <a href="/services/photography/" aria-current="page">Photography</a>
+            <a href="/services/video/">Video editing and videography</a>
+          </div>
+        </details>
         <a href="/services/#quote">Contact</a>
       </nav>
     </header>
@@ -54,6 +78,7 @@
     <main id="main-content">
       <section class="photo-hero" aria-labelledby="page-title">
         <div class="photo-hero-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">Photography</span></nav>
           <p class="eyebrow">Ramos Media Photography</p>
           <h1 id="page-title">Photography for adventures, people, and places worth remembering.</h1>
           <p>
@@ -204,6 +229,7 @@
               <button type="button" data-gear="4" aria-pressed="false"><span>05</span> 70–200mm</button>
               <button type="button" data-gear="5" aria-pressed="false"><span>06</span> 300mm</button>
             </div>
+            <button type="button" class="gear-motion" id="gear-motion" hidden>Pause rotation</button>
           </div>
 
           <figure class="gear-model-shell">
@@ -303,13 +329,24 @@
       const gearButtons = gearSelector.querySelectorAll("button");
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+      const gearMotionButton = document.querySelector("#gear-motion");
+      let motionPaused = reducedMotion.matches;
       function updateGearMotion() {
-        if (reducedMotion.matches) gearModel.removeAttribute("auto-rotate");
+        if (motionPaused) gearModel.removeAttribute("auto-rotate");
         else gearModel.setAttribute("auto-rotate", "");
+        gearMotionButton.textContent = motionPaused ? "Resume rotation" : "Pause rotation";
       }
+      gearMotionButton.addEventListener("click", () => {
+        motionPaused = !motionPaused;
+        updateGearMotion();
+      });
       updateGearMotion();
-      reducedMotion.addEventListener?.("change", updateGearMotion);
+      reducedMotion.addEventListener?.("change", (event) => {
+        if (event.matches) motionPaused = true;
+        updateGearMotion();
+      });
       function showGearFallback() {
+        gearMotionButton.hidden = true;
         gearShell.classList.remove("is-loaded");
         gearShell.classList.add("is-error");
       }
@@ -325,6 +362,7 @@
       }
       window.addEventListener("gear-viewer-error", showGearFallback);
       gearModel.addEventListener("load", () => {
+        gearMotionButton.hidden = false;
         gearShell.classList.remove("is-error");
         gearShell.classList.add("is-loaded");
       });

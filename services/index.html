@@ -13,35 +13,59 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style_home.css?v=3">
-    <link rel="stylesheet" href="/style_services.css?v=3">
+    <link rel="stylesheet" href="/style_home.css?v=5">
+    <link rel="stylesheet" href="/style_services.css?v=7">
+    <script src="/navigation.js?v=1" defer></script>
   </head>
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Ramos Media home">
-        <img src="/assets/logo2.png" alt="Ramos Media" id="logo">
-      </a>
-
+      <a class="brand" href="/" aria-label="Ramos Media home"><img src="/assets/logo2.png" alt="Ramos Media" id="logo"></a>
       <details class="mobile-menu">
-        <summary aria-label="Open navigation menu">
-          <img src="/assets/menu.png" alt="">
-          <span>Menu</span>
-        </summary>
+        <summary aria-label="Navigation menu"><img src="/assets/menu.png" alt=""><span>Menu</span></summary>
         <nav aria-label="Mobile navigation">
           <a href="/">Home</a>
-          <a href="/portfolio/">Portfolio</a>
-          <a href="/services/" aria-current="page">Services</a>
+        <details name="mobile-navigation" class="nav-dropdown">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Photography portfolio</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/">Video portfolio</a>
+          </div>
+        </details>
+        <details name="mobile-navigation" class="nav-dropdown is-current">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/" aria-current="page">Services overview</a>
+            <a href="/services/photography/">Photography</a>
+            <a href="/services/video/">Video editing and videography</a>
+          </div>
+        </details>
           <a href="#quote">Contact</a>
         </nav>
       </details>
-
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/">Home</a>
-        <a href="/portfolio/">Portfolio</a>
-        <a href="/services/" aria-current="page">Services</a>
+        <details name="desktop-navigation" class="nav-dropdown">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Photography portfolio</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/">Video portfolio</a>
+          </div>
+        </details>
+        <details name="desktop-navigation" class="nav-dropdown is-current">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/" aria-current="page">Services overview</a>
+            <a href="/services/photography/">Photography</a>
+            <a href="/services/video/">Video editing and videography</a>
+          </div>
+        </details>
         <a href="#quote">Contact</a>
       </nav>
     </header>
@@ -49,14 +73,14 @@
     <main id="main-content">
       <section class="services-hero" aria-labelledby="page-title">
         <div class="services-hero-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
           <p class="eyebrow">Ramos Media Services</p>
           <h1 id="page-title">Creative services built around your story.</h1>
           <p>
             Photography, video editing, and videography from Andrew Ramos, a digital media creator based in Rexburg, Idaho.
           </p>
           <div class="button-group">
-            <a class="button button-primary" href="#service-options">Explore Services</a>
-            <a class="button button-secondary" href="#quote">Request an Estimate</a>
+            <a class="button button-primary" href="#quote">Request an Estimate</a>
           </div>
         </div>
       </section>
@@ -150,6 +174,9 @@
         </div>
 
         <form class="estimate-form" method="post" action="https://formspree.io/f/xgeqbpyp">
+          <p class="required-note">Fields marked * are required.</p>
+          <div class="form-error-summary" id="form-errors" tabindex="-1" hidden></div>
+          <div class="form-response" id="form-response" role="status" tabindex="-1" hidden></div>
           <input type="hidden" name="Form subject" value="New Ramos Media estimate request">
 
           <fieldset>
@@ -157,11 +184,13 @@
             <div class="form-grid">
               <div class="form-field">
                 <label for="name">Name <span aria-hidden="true">*</span></label>
-                <input type="text" name="Name" id="name" autocomplete="name" required>
+                <input type="text" name="Name" id="name" autocomplete="name" required aria-describedby="name-error">
+                <p class="form-error" id="name-error" hidden></p>
               </div>
               <div class="form-field">
                 <label for="email">Email <span aria-hidden="true">*</span></label>
-                <input type="email" name="Email" id="email" autocomplete="email" required>
+                <input type="email" name="Email" id="email" autocomplete="email" required aria-describedby="email-error">
+                <p class="form-error" id="email-error" hidden></p>
               </div>
               <div class="form-field">
                 <label for="phone">Phone <span class="optional">Optional</span></label>
@@ -189,7 +218,8 @@
 
             <div class="form-field form-field-full">
               <label for="request">Project description <span aria-hidden="true">*</span></label>
-              <textarea name="Project description" rows="7" id="request" placeholder="What are you planning, and what would you like me to create?" required></textarea>
+              <textarea name="Project description" rows="7" id="request" placeholder="What are you planning, and what would you like me to create?" required aria-describedby="request-error"></textarea>
+                <p class="form-error" id="request-error" hidden></p>
             </div>
 
             <div class="form-grid">
@@ -227,7 +257,6 @@
             </div>
           </fieldset>
 
-          <p class="required-note"><span aria-hidden="true">*</span> Required field</p>
           <button type="submit" class="button button-primary submit-button">Send Estimate Request</button>
         </form>
       </section>
@@ -242,6 +271,7 @@
       <p>&copy; 2026 Andrew Ramos | All assets provided by Andrew</p>
       <a class="back-to-top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
     </footer>
+    <script src="/estimate-validation.js?v=1" defer></script>
   </body>
 </html>
 

@@ -10,6 +10,7 @@ body {
 .gallery-hero {
   min-height: 78svh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: end;
   padding: calc(var(--header-height) + 80px) clamp(22px, 7vw, 100px) clamp(68px, 9vw, 110px);
   background-image:
@@ -24,6 +25,7 @@ body {
 }
 
 .gallery-hero h1 {
+  overflow-wrap: anywhere;
   font-size: clamp(2.7rem, 7vw, 5.8rem);
 }
 

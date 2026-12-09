@@ -13,35 +13,59 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/style_home.css?v=3">
+    <link rel="stylesheet" href="/style_home.css?v=5">
     <link rel="stylesheet" href="/style_videopage.css?v=3">
+    <script src="/navigation.js?v=1" defer></script>
   </head>
 
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Ramos Media home">
-        <img src="/assets/logo2.png" alt="Ramos Media" id="logo">
-      </a>
-
+      <a class="brand" href="/" aria-label="Ramos Media home"><img src="/assets/logo2.png" alt="Ramos Media" id="logo"></a>
       <details class="mobile-menu">
-        <summary aria-label="Open navigation menu">
-          <img src="/assets/menu.png" alt="">
-          <span>Menu</span>
-        </summary>
+        <summary aria-label="Navigation menu"><img src="/assets/menu.png" alt=""><span>Menu</span></summary>
         <nav aria-label="Mobile navigation">
           <a href="/">Home</a>
-          <a href="/portfolio/">Portfolio</a>
-          <a href="/services/" aria-current="page">Services</a>
+        <details name="mobile-navigation" class="nav-dropdown">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Photography portfolio</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/">Video portfolio</a>
+          </div>
+        </details>
+        <details name="mobile-navigation" class="nav-dropdown is-current">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/">Services overview</a>
+            <a href="/services/photography/">Photography</a>
+            <a href="/services/video/" aria-current="page">Video editing and videography</a>
+          </div>
+        </details>
           <a href="/services/#quote">Contact</a>
         </nav>
       </details>
-
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="/">Home</a>
-        <a href="/portfolio/">Portfolio</a>
-        <a href="/services/" aria-current="page">Services</a>
+        <details name="desktop-navigation" class="nav-dropdown">
+          <summary>Portfolio <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/portfolio/">Photography portfolio</a>
+            <a href="/portfolio/sand-life/">Sand Life featured project</a>
+            <a href="/portfolio/map/">Photography map</a>
+            <a href="/portfolio/video/">Video portfolio</a>
+          </div>
+        </details>
+        <details name="desktop-navigation" class="nav-dropdown is-current">
+          <summary>Services <span aria-hidden="true">▾</span></summary>
+          <div class="nav-dropdown-panel">
+            <a href="/services/">Services overview</a>
+            <a href="/services/photography/">Photography</a>
+            <a href="/services/video/" aria-current="page">Video editing and videography</a>
+          </div>
+        </details>
         <a href="/services/#quote">Contact</a>
       </nav>
     </header>
@@ -49,13 +73,14 @@
     <main id="main-content">
       <section class="video-hero" aria-labelledby="page-title">
         <div class="video-hero-content">
+          <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/services/">Services</a><span aria-hidden="true">/</span><span aria-current="page">Video Editing and Videography</span></nav>
           <p class="eyebrow">Ramos Media Video</p>
           <h1 id="page-title">Video editing that turns footage into a story.</h1>
           <p>
             Adventure videos, YouTube content, social media, and promotional projects shaped through thoughtful pacing, music, color, and sound.
           </p>
           <div class="button-group">
-            <a class="button button-primary" href="#featured-video">Watch Featured Work</a>
+            <a class="button button-primary" href="/portfolio/video/">Explore Video Portfolio</a>
             <a class="button button-secondary" href="/services/#quote">Request an Estimate</a>
           </div>
         </div>
