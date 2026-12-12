@@ -565,6 +565,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const drawerTitle = document.getElementById("drawer-title");
   const drawerDescription = document.getElementById("drawer-description");
   const drawerGallery = document.getElementById("drawer-gallery");
+  const drawerViewPhotos = document.getElementById("drawer-view-photos");
+  const drawerScroll = document.querySelector(".drawer-inner");
   const lightbox = document.getElementById("map-lightbox");
   const lightboxImage = document.getElementById("lightbox-image");
   const lightboxCounter = document.getElementById("lightbox-counter");
@@ -572,116 +574,110 @@ document.addEventListener("DOMContentLoaded", () => {
   const lightboxPrevious = document.getElementById("lightbox-previous");
   const lightboxNext = document.getElementById("lightbox-next");
   let map = null;
-
-  if (!mapElement || typeof L === "undefined") {
-    if (status) {
-      status.textContent = "The interactive map could not load. Please use the location directory below.";
-    }
-    buildLocationDirectory();
-    return;
-  }
-
   let drawerOpener = null;
   let lightboxOpener = null;
   let activeGallery = [];
   let activeLocationTitle = "";
   let activeImageIndex = 0;
 
-  map = L.map(mapElement, {
-    center: [44.02, -110.95],
-    zoom: 7,
-    minZoom: 4,
-    maxZoom: 18,
-    zoomControl: true,
-    scrollWheelZoom: true
-  });
-
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19
-  }).addTo(map);
-
-  const markerIcon = L.divIcon({
-    className: "photo-marker",
-    html: '<span class="photo-marker-pin" aria-hidden="true"></span>',
-    iconSize: [36, 44],
-    iconAnchor: [18, 42],
-    tooltipAnchor: [0, -39]
-  });
-
-  const supportsClusters = typeof L.markerClusterGroup === "function";
-  const markerLayer = supportsClusters
-    ? L.markerClusterGroup({
-        showCoverageOnHover: false,
-        spiderfyOnMaxZoom: true,
-        disableClusteringAtZoom: 12,
-        maxClusterRadius: 54,
-        iconCreateFunction(cluster) {
-          return L.divIcon({
-            className: "photo-cluster",
-            html: `<div><span>${cluster.getChildCount()}</span></div>`,
-            iconSize: [42, 42]
-          });
-        }
-      })
-    : L.layerGroup();
-
-  const markers = [];
-
-  photographyLocations.forEach((location, index) => {
-    const marker = L.marker([location.latitude, location.longitude], {
-      icon: markerIcon,
-      title: location.title,
-      alt: `Open photography from ${location.title}`,
-      keyboard: true,
-      riseOnHover: true
+  if (!mapElement || typeof L === "undefined") {
+    if (status) {
+      status.textContent = "The interactive map could not load. Please use the location directory below.";
+    }
+  } else {
+    map = L.map(mapElement, {
+      center: [44.02, -110.95],
+      zoom: 7,
+      minZoom: 4,
+      maxZoom: 18,
+      zoomControl: true,
+      scrollWheelZoom: true
     });
 
-    const tooltip = document.createElement("div");
-    const tooltipImage = document.createElement("img");
-    const tooltipTitle = document.createElement("strong");
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(map);
 
-    tooltipImage.src = location.coverImage;
-    tooltipImage.alt = "";
-    tooltipImage.loading = "lazy";
-    tooltipTitle.textContent = location.title;
-    tooltip.append(tooltipImage, tooltipTitle);
-
-    marker.bindTooltip(tooltip, {
-      className: "photo-tooltip",
-      direction: "top",
-      opacity: 1,
-      offset: [0, -4]
+    const markerIcon = L.divIcon({
+      className: "photo-marker",
+      html: '<span class="photo-marker-pin" aria-hidden="true"></span>',
+      iconSize: [36, 44],
+      iconAnchor: [18, 42],
+      tooltipAnchor: [0, -39]
     });
 
-    marker.on("click", () => {
-      openLocation(location, marker.getElement() || mapElement);
+    const supportsClusters = typeof L.markerClusterGroup === "function";
+    const markerLayer = supportsClusters
+      ? L.markerClusterGroup({
+          showCoverageOnHover: false,
+          spiderfyOnMaxZoom: true,
+          disableClusteringAtZoom: 12,
+          maxClusterRadius: 54,
+          iconCreateFunction(cluster) {
+            return L.divIcon({
+              className: "photo-cluster",
+              html: `<div><span>${cluster.getChildCount()}</span></div>`,
+              iconSize: [42, 42]
+            });
+          }
+        })
+      : L.layerGroup();
+
+    const markers = [];
+
+    photographyLocations.forEach((location, index) => {
+      const marker = L.marker([location.latitude, location.longitude], {
+        icon: markerIcon,
+        title: location.title,
+        alt: `Open photography from ${location.title}`,
+        keyboard: true,
+        riseOnHover: true
+      });
+
+      const tooltip = document.createElement("div");
+      const tooltipImage = document.createElement("img");
+      const tooltipTitle = document.createElement("strong");
+
+      tooltipImage.src = location.coverImage;
+      tooltipImage.alt = "";
+      tooltipImage.loading = "lazy";
+      tooltipTitle.textContent = location.title;
+      tooltip.append(tooltipImage, tooltipTitle);
+
+      marker.bindTooltip(tooltip, {
+        className: "photo-tooltip",
+        direction: "top",
+        opacity: 1,
+        offset: [0, -4]
+      });
+
+      marker.on("click", () => {
+        openLocation(location, marker.getElement() || mapElement);
+      });
+
+      markerLayer.addLayer(marker);
+      markers.push(marker);
     });
 
-    markerLayer.addLayer(marker);
-    markers.push(marker);
-  });
+    markerLayer.addTo(map);
 
-  markerLayer.addTo(map);
+    if (markers.length) {
+      const bounds = L.latLngBounds(
+        photographyLocations.map((location) => [location.latitude, location.longitude])
+      );
+      map.fitBounds(bounds.pad(0.24), { maxZoom: 8 });
+    }
 
-  if (markers.length) {
-    const bounds = L.latLngBounds(
-      photographyLocations.map((location) => [location.latitude, location.longitude])
-    );
-    map.fitBounds(bounds.pad(0.24), { maxZoom: 8 });
+    if (status) {
+      status.textContent = `${photographyLocations.length} photography locations loaded.`;
+      window.setTimeout(() => { status.hidden = true; }, 1100);
+    }
+    window.setTimeout(() => map.invalidateSize(), 120);
+    window.addEventListener("resize", () => map.invalidateSize());
   }
 
   buildLocationDirectory();
-
-  if (status) {
-    status.textContent = `${photographyLocations.length} photography locations loaded.`;
-    window.setTimeout(() => {
-      status.hidden = true;
-    }, 1100);
-  }
-
-  window.setTimeout(() => map.invalidateSize(), 120);
-  window.addEventListener("resize", () => map.invalidateSize());
 
   function buildLocationDirectory() {
     if (!locationList) {
@@ -735,6 +731,8 @@ document.addEventListener("DOMContentLoaded", () => {
     drawerCover.alt = describeMapPhoto(location.coverImage, location.title);
     drawerTitle.textContent = location.title;
     drawerDescription.textContent = location.description;
+    drawerViewPhotos.textContent = `View Photos (${location.galleryImages.length})`;
+    drawerScroll.scrollTop = 0;
     drawerGallery.replaceChildren();
 
     location.galleryImages.forEach((imagePath, index) => {
@@ -806,6 +804,12 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
+  drawerViewPhotos.addEventListener("click", () => {
+    const top = drawerScroll.scrollTop + drawerGallery.getBoundingClientRect().top -
+      drawerScroll.getBoundingClientRect().top - 16;
+    drawerScroll.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+    drawerGallery.focus({ preventScroll: true });
+  });
   drawerClose.addEventListener("click", () => drawer.close());
 
   drawer.addEventListener("click", (event) => {

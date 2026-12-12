@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
     <link rel="stylesheet" href="/style_home.css?v=5">
-    <link rel="stylesheet" href="/style_photography_map.css?v=5">
+    <link rel="stylesheet" href="/style_photography_map.css?v=6">
     <script src="/navigation.js?v=1" defer></script>
   </head>
 
@@ -80,7 +80,7 @@
           <p class="eyebrow">Interactive Photography Map</p>
           <h1 id="page-title">Explore by location.</h1>
         </div>
-        <p>Select a pin to preview the location and open its gallery. Nearby locations group together automatically as you zoom out.</p>
+        <p>Select a pin to open its photo gallery. Nearby locations group together as you zoom out.</p>
       </section>
 
       <section class="map-explorer" id="map-explorer" aria-label="Interactive photography map">
@@ -118,8 +118,9 @@
           <p class="eyebrow">Photography Location</p>
           <h2 id="drawer-title"></h2>
           <p id="drawer-description"></p>
+          <button class="drawer-view-photos" id="drawer-view-photos" type="button" aria-controls="drawer-gallery">View Photos</button>
           <p class="drawer-gallery-label" id="drawer-gallery-label">Location gallery</p>
-          <div class="drawer-gallery" id="drawer-gallery" aria-labelledby="drawer-gallery-label"></div>
+          <div class="drawer-gallery" id="drawer-gallery" tabindex="-1" aria-labelledby="drawer-gallery-label"></div>
         </div>
       </div>
     </dialog>
@@ -157,6 +158,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-    <script src="/photography-map.js?v=4"></script>
+    <script src="/photography-map.js?v=5"></script>
   </body>
 </html>
