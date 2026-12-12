@@ -105,7 +105,7 @@ if (estimateForm) {
             showErrors(true);
           } else {
             response.setAttribute("data-error", "true");
-            response.textContent = "Your request could not be sent. Please try again, or email ramosphotos01@gmail.com.";
+            response.textContent = "Your request could not be sent. Please try again, or email contact@ramosmedia.co.";
             response.focus();
           }
           return;
@@ -116,7 +116,7 @@ if (estimateForm) {
         response.focus();
       } catch (_) {
         response.setAttribute("data-error", "true");
-        response.textContent = "Your request could not be sent. Check your connection and try again, or email ramosphotos01@gmail.com.";
+        response.textContent = "Your request could not be sent. Check your connection and try again, or email contact@ramosmedia.co.";
         response.focus();
       } finally {
         submitButton.disabled = false;
