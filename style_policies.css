@@ -9,3 +9,15 @@
 .policy-content a { color: #a4dceb; text-decoration: underline; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
 .policy-eyebrow { color: #a4dceb; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .policy-content .policy-date { color: #c7cdd0; font-size: 0.9rem; margin-bottom: 2rem; }
+
+/* Keep the footer links on the same row when there is room. */
+.site-footer { grid-template-columns: 1fr; }
+.site-footer .policy-links { margin: 0; }
+@media (min-width: 640px) {
+  .site-footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer .policy-links { justify-content: flex-start; }
+}
+@media (min-width: 1000px) {
+  .site-footer { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+  .site-footer .policy-links { justify-content: flex-end; }
+}
