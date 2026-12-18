@@ -303,7 +303,7 @@ body.map-dialog-open {
 .location-drawer {
   position: fixed;
   inset: 0 0 0 auto;
-  width: min(520px, 100vw);
+  width: min(680px, 100vw);
   max-width: none;
   height: 100dvh;
   max-height: none;
@@ -599,7 +599,7 @@ body.map-dialog-open {
   .location-drawer {
     inset: auto 0 0;
     width: 100vw;
-    height: 86dvh;
+    height: 92dvh;
     border-radius: 18px 18px 0 0;
   }
 
